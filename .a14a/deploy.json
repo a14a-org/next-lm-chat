@@ -1,13 +1,13 @@
 {
 	"schema": "a14a-deploy-manifest/1",
 	"repo": "a14a-org/next-lm-chat",
+	"public_repo": true,
 	"tier": "own-prod",
 	"default_branch": "main",
 	"apps": [
 		{
 			"name": "a14a-org/next-lm-chat:main",
 			"platform": "coolify",
-			"coolify_uuid": "j8g8cow0so0o4s00go40cws8",
 			"branch": "main",
 			"build_method": "dockerfile",
 			"dockerfile": "/Dockerfile",
@@ -42,17 +42,35 @@
 				"expected_status": 200,
 				"expected_text": "<title>Next LM Chat - AI Conversations Made Simple</title>"
 			},
-			{ "path": "/favicon.ico", "expected_status": 200 },
-			{ "path": "/next.svg", "expected_status": 200 },
-			{ "path": "/file.svg", "expected_status": 200 },
-			{ "path": "/globe.svg", "expected_status": 200 },
-			{ "path": "/window.svg", "expected_status": 200 },
+			{
+				"path": "/favicon.ico",
+				"expected_status": 200
+			},
+			{
+				"path": "/next.svg",
+				"expected_status": 200
+			},
+			{
+				"path": "/file.svg",
+				"expected_status": 200
+			},
+			{
+				"path": "/globe.svg",
+				"expected_status": 200
+			},
+			{
+				"path": "/window.svg",
+				"expected_status": 200
+			},
 			{
 				"path": "/api/v1/models",
 				"expected_status": 200,
 				"expected_text": "\"object\":\"list\""
 			},
-			{ "path": "/no-such-page-a14a.txt", "expected_status": 404 }
+			{
+				"path": "/no-such-page-a14a.txt",
+				"expected_status": 404
+			}
 		]
 	},
 	"redirects": [
