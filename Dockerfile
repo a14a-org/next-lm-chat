@@ -29,6 +29,11 @@ ENV NEXT_PUBLIC_SENTRY_DSN=$NEXT_PUBLIC_SENTRY_DSN
 ARG SENTRY_AUTH_TOKEN
 ENV SENTRY_AUTH_TOKEN=$SENTRY_AUTH_TOKEN
 
+# Commit being built, for GET /version.json and the Sentry release name.
+# Coolify passes SOURCE_COMMIT as a build argument.
+ARG SOURCE_COMMIT
+ENV SOURCE_COMMIT=$SOURCE_COMMIT
+
 RUN bun run build
 
 # Production image, copy all the files and run next

@@ -1,0 +1,87 @@
+{
+	"schema": "a14a-deploy-manifest/1",
+	"repo": "a14a-org/next-lm-chat",
+	"public_repo": true,
+	"tier": "own-prod",
+	"default_branch": "main",
+	"apps": [
+		{
+			"name": "a14a-org/next-lm-chat:main",
+			"platform": "coolify",
+			"branch": "main",
+			"build_method": "dockerfile",
+			"dockerfile": "/Dockerfile",
+			"base_directory": "/",
+			"serves_http": true,
+			"production_urls": ["https://chat.a14a.org"],
+			"health": {
+				"path": "/",
+				"expected_status": 200,
+				"note": "The app has no health route and the Coolify health check is not enabled (read 10 Dec 2026). The home page is the health signal."
+			},
+			"version": {
+				"path": "/version.json",
+				"commit_source": "SOURCE_COMMIT build argument, inlined at build time",
+				"note": "Answered 404 on the live site on 12 Dec 2026 because the route was not deployed yet. After the first deploy, check that commit is a full sha and not \"unknown\": whether Coolify passes SOURCE_COMMIT to this Docker build is unknown."
+			}
+		}
+	],
+	"deploy": {
+		"trigger": "Coolify deploys on every push to main (no watch paths set, read 10 Dec 2026)",
+		"waits_for_ci": false,
+		"waits_for_ci_note": "Coolify builds on push, independent of GitHub Actions. Branch protection on main required the check `build` on 12 Dec 2026.",
+		"start_runs_migrations": false
+	},
+	"smoke": {
+		"base_url": "https://chat.a14a.org",
+		"verified_at": "2026-12-12",
+		"note": "The app has one page. The other paths are public files and one API route. Statuses are as seen with curl, no cookies, redirects not followed.",
+		"paths": [
+			{
+				"path": "/",
+				"expected_status": 200,
+				"expected_text": "<title>Next LM Chat - AI Conversations Made Simple</title>"
+			},
+			{
+				"path": "/favicon.ico",
+				"expected_status": 200
+			},
+			{
+				"path": "/next.svg",
+				"expected_status": 200
+			},
+			{
+				"path": "/file.svg",
+				"expected_status": 200
+			},
+			{
+				"path": "/globe.svg",
+				"expected_status": 200
+			},
+			{
+				"path": "/window.svg",
+				"expected_status": 200
+			},
+			{
+				"path": "/api/v1/models",
+				"expected_status": 200,
+				"expected_text": "\"object\":\"list\""
+			},
+			{
+				"path": "/no-such-page-a14a.txt",
+				"expected_status": 404
+			}
+		]
+	},
+	"redirects": [
+		{
+			"from": "http://chat.a14a.org/",
+			"to": "https://chat.a14a.org/",
+			"status_seen": 302
+		}
+	],
+	"rollback": {
+		"method": "Redeploy the previous commit in Coolify",
+		"owner_only": true
+	}
+}
