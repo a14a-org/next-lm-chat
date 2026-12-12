@@ -16,7 +16,13 @@ function clean(value: string | undefined): string | undefined {
 
 export async function GET(): Promise<Response> {
 	const body = {
-		commit: clean(process.env.BUILD_COMMIT) ?? "unknown",
+		// The Docker build does not receive SOURCE_COMMIT on Coolify (seen on the
+		// first deploy, 12 Dec 2026), but the running container does. Bracket
+		// access keeps the bundler from inlining it at build time.
+		commit:
+			clean(process.env.BUILD_COMMIT) ??
+			clean(process.env["SOURCE_COMMIT"]) ??
+			"unknown",
 		builtAt: clean(process.env.BUILD_TIME) ?? null,
 	};
 

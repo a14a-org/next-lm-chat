@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { GET } from "../app/version.json/route";
 
-const KEYS = ["BUILD_COMMIT", "BUILD_TIME"] as const;
+const KEYS = ["BUILD_COMMIT", "BUILD_TIME", "SOURCE_COMMIT"] as const;
 const saved: Record<string, string | undefined> = {};
 
 beforeEach(() => {
@@ -42,4 +42,11 @@ test("version.json treats blank and literal undefined as unset", async () => {
 		process.env.BUILD_COMMIT = value;
 		expect((await (await GET()).json()).commit).toBe("unknown");
 	}
+});
+
+test("version.json falls back to the commit set on the running container", async () => {
+	process.env.SOURCE_COMMIT = "b".repeat(40);
+	expect((await (await GET()).json()).commit).toBe("b".repeat(40));
+	process.env.BUILD_COMMIT = "a".repeat(40);
+	expect((await (await GET()).json()).commit).toBe("a".repeat(40));
 });
