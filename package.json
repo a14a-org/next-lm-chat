@@ -18,9 +18,9 @@
 		"verify": "bun run lint && bun run typecheck && bun run test:unit && bun run build && test -d .next && bun run test:smoke"
 	},
 	"dependencies": {
-		"@sentry/nextjs": "^11.10.0",
-		"axios": "^1.21.0",
-		"next": "^16.4.3",
+		"@sentry/nextjs": "^11.27.0",
+		"axios": "^1.22.0",
+		"next": "^16.5.2",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-icons": "^5.7.0",
@@ -31,12 +31,12 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
 		"@playwright/test": "^1.65.2",
-		"@tailwindcss/postcss": "^4.3.3",
-		"@types/bun": "1.4.4",
+		"@tailwindcss/postcss": "^4.3.5",
+		"@types/bun": "1.4.5",
 		"@types/node": "^26.6.6",
-		"@types/react": "^19.3.0",
+		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
-		"tailwindcss": "^4.3.3",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^7.0.2"
 	},
 	"trustedDependencies": [
